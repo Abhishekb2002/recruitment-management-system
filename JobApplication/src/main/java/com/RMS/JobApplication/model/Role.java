@@ -1,4 +1,11 @@
 package com.RMS.JobApplication.model;
 
-public class Role {
+
+
+public enum Role {
+
+    ADMIN,
+    RECRUITER,
+    CANDIDATE,
+    INTERVIEWER
 }

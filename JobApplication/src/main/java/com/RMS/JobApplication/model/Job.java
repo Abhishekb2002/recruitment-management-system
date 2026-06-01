@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "jobs")
@@ -32,7 +33,6 @@ public class Job {
 
     private Integer vacancies;
 
-    private String employmentType;
 
     private String companyName;
 
@@ -47,4 +47,17 @@ public class Job {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+
+//    One recruiter can create many jobs.
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "recruiter_id")
+    private User recruiter;
+
+
+//    One Job can have many applications.
+
+    @OneToMany(mappedBy = "job")
+    private List<Application> applications;
 }

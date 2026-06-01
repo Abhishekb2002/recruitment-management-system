@@ -6,6 +6,8 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 
+import java.util.List;
+
 @Entity
 @Table(name="users")
 @Getter
@@ -22,4 +24,18 @@ public class User {
     private String email;
     private String phone;
     private String address;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role roles;
+
+
+    @OneToMany(mappedBy = "recruiter")
+    private List<Job> jobs;
+
+    @OneToOne(mappedBy = "user")
+    private Candidate candidate;
+
+
+
 }
