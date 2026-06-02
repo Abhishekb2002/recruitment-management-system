@@ -1,4 +1,11 @@
 package com.RMS.JobApplication.model;
 
-public class ApplicationStatus {
+public enum ApplicationStatus {
+
+    APPLIED,
+    SHORTLISTED,
+    INTERVIEW_SCHEDULED,
+    SELECTED,
+    REJECTED,
+    HIRED
 }

@@ -1,11 +1,12 @@
 package com.RMS.JobApplication.service;
 
 import com.RMS.JobApplication.model.Job;
+import com.RMS.JobApplication.payload.JobDto;
 
 import java.util.List;
 
 public interface JobService {
-    Job createJob(Job job);
+    Job createJob(JobDto jobDto);
 
     List<Job> getAllJobs();
 

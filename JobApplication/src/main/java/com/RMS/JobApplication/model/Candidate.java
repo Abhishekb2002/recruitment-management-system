@@ -1,5 +1,6 @@
 package com.RMS.JobApplication.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -41,5 +42,6 @@ public class Candidate {
     private User user;
 
     @OneToMany(mappedBy = "candidate")
+    @JsonIgnore
     private List<Application> applications;
 }

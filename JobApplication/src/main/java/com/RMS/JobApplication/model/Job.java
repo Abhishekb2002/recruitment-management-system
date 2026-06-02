@@ -1,5 +1,6 @@
 
 package com.RMS.JobApplication.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -59,5 +60,6 @@ public class Job {
 //    One Job can have many applications.
 
     @OneToMany(mappedBy = "job")
+    @JsonIgnore
     private List<Application> applications;
 }

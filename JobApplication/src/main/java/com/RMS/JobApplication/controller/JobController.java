@@ -1,8 +1,10 @@
 package com.RMS.JobApplication.controller;
 
 import com.RMS.JobApplication.model.Job;
+import com.RMS.JobApplication.payload.ApiResponse;
+import com.RMS.JobApplication.payload.JobDto;
 import com.RMS.JobApplication.service.JobService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,43 +13,70 @@ import java.util.List;
 @RequestMapping("/api/jobs")
 public class JobController {
 
-    @Autowired
-    private JobService jobService;
+    private final JobService jobService;
 
-//    private final JobService jobService;
-//
-//    public JobController(JobService jobService) {
-//        this.jobService = jobService;
-//    }
+    // 🔴 MODIFIED: Switched from @Autowired field injection to constructor injection (BEST PRACTICE)
+    public JobController(JobService jobService) {
+        this.jobService = jobService;
+    }
 
+    // ==========================
+    // CREATE JOB
+    // ==========================
     @PostMapping
-    public Job createJob(@RequestBody Job job) {
-        return jobService.createJob(job);
+    public ApiResponse createJob(@Valid @RequestBody JobDto jobDto) {
+
+        // 🔴 MODIFIED: No try-catch (handled by GlobalExceptionHandler)
+        Job created = jobService.createJob(jobDto);
+
+        return new ApiResponse("Job created successfully", 201, created);
     }
 
+    // ==========================
+    // GET ALL JOBS
+    // ==========================
     @GetMapping
-    public List<Job> getAllJobs() {
-        return jobService.getAllJobs();
+    public ApiResponse getAllJobs() {
+
+        List<Job> jobs = jobService.getAllJobs();
+
+        return new ApiResponse("Jobs fetched successfully", 200, jobs);
     }
 
+    // ==========================
+    // GET JOB BY ID
+    // ==========================
     @GetMapping("/{id}")
-    public Job getJobById(@PathVariable Long id) {
-        return jobService.getJobById(id);
+    public ApiResponse getJobById(@PathVariable Long id) {
+
+        // 🔴 MODIFIED: If job not found → exception handled globally
+        Job job = jobService.getJobById(id);
+
+        return new ApiResponse("Job found", 200, job);
     }
 
+    // ==========================
+    // UPDATE JOB
+    // ==========================
     @PutMapping("/{id}")
-    public Job updateJob(
+    public ApiResponse updateJob(
             @PathVariable Long id,
             @RequestBody Job job) {
 
-        return jobService.updateJob(id, job);
+        Job updated = jobService.updateJob(id, job);
+
+        return new ApiResponse("Job updated successfully", 200, updated);
     }
 
+    // ==========================
+    // DELETE JOB
+    // ==========================
     @DeleteMapping("/{id}")
-    public String deleteJob(@PathVariable Long id) {
+    public ApiResponse deleteJob(@PathVariable Long id) {
 
         jobService.deleteJob(id);
 
-        return "Job deleted successfully";
+        // 🔴 MODIFIED: Return structured response instead of String
+        return new ApiResponse("Job deleted successfully", 200, null);
     }
 }

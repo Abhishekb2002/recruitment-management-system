@@ -1,4 +1,9 @@
 package com.RMS.JobApplication.repository;
 
-public class InterviewRepository {
+import com.RMS.JobApplication.model.Interview;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface InterviewRepository extends JpaRepository<Interview, Long> {
 }

@@ -1,6 +1,7 @@
 package com.RMS.JobApplication.service.impl;
 
 import com.RMS.JobApplication.model.Job;
+import com.RMS.JobApplication.payload.JobDto;
 import com.RMS.JobApplication.repository.JobRepository;
 import com.RMS.JobApplication.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,19 @@ public class JobServiceImpl implements JobService {
 //    }
 
     @Override
-    public Job createJob(Job job) {
+    public Job createJob(JobDto jobDto) {
+        Job job= new Job();
+        job.setCompanyName(jobDto.getCompanyName());
+        job.setTitle(jobDto.getTitle());
+        job.setDescription(jobDto.getDescription());
+        job.setLocation(jobDto.getLocation());
+        job.setSalary(jobDto.getSalary());
+        job.setExperienceRequired(jobDto.getExperienceRequired());
+        job.setVacancies(jobDto.getVacancies());
+        job.setSkillsRequired(jobDto.getSkillsRequired());
+        job.setStatus(jobDto.getStatus());
+        job.setEmploymentType(jobDto.getEmploymentType());
+
         return jobRepository.save(job);
     }
 

@@ -1,8 +1,17 @@
 package com.RMS.JobApplication.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
+@AllArgsConstructor
+@Data
+@NoArgsConstructor
+@Table(name = "applications")
+@Builder
 public class Application {
 
     @Id
@@ -18,4 +27,6 @@ public class Application {
     private Candidate candidate;
 
 
+    @Enumerated(EnumType.STRING)
+    private ApplicationStatus status;
 }
