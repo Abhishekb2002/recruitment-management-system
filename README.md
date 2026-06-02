@@ -87,67 +87,29 @@ com.RMS.JobApplication
     "location": "Pune"
   }
 }
-❌ Error Response
-{
-  "message": "Resource not found",
-  "status": 404,
-  "data": null
-}
+
 
 📡 Sample API Endpoints
 🔹 Job APIs
+
 POST   /api/jobs
 GET    /api/jobs
 GET    /api/jobs/{id}
 PUT    /api/jobs/{id}
 DELETE /api/jobs/{id}
+
+
 🔹 Interview APIs
 POST   /api/interviews
 GET    /api/interviews
 GET    /api/interviews/{id}
 PUT    /api/interviews/{id}
 DELETE /api/interviews/{id}
+
+
 🔹 Interview Feedback APIs
 POST   /api/interview-feedbacks
 GET    /api/interview-feedbacks
 GET    /api/interview-feedbacks/{id}
 PUT    /api/interview-feedbacks/{id}
 DELETE /api/interview-feedbacks/{id}
-🧪 Validation Example
-@NotBlank(message = "Job title is required")
-private String title;
-
-@NotNull(message = "Salary is required")
-private Double salary;
-⚠️ Exception Handling
-
-Global Exception Handling is implemented using:
-
-ResourceNotFoundException
-DuplicateResourceException
-InvalidRequestException
-Global Exception Handler
-📘 Swagger UI
-
-After running the project:
-
-http://localhost:8080/swagger-ui/index.html
-🚀 How to Run Project
-1. Clone Repository
-git clone https://github.com/your-username/recruitment-management-system.git
-2. Build Project
-mvn clean install
-3. Run Application
-mvn spring-boot:run
-📌 Key Learning
-REST API Development
-DTO vs Entity Design
-Validation using Hibernate Validator
-Global Exception Handling
-Layered Architecture
-Swagger API Documentation
-👨‍💻 Author
-
-Abhishek Bhosale
-Java Backend Developer
-Spring Boot | Microservices | REST APIs
