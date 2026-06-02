@@ -1,59 +1,83 @@
-🚀 Recruitment Management System (Spring Boot)
-📌 Project Overview
+ # 🚀 Recruitment Management System (Spring Boot)
 
-The Recruitment Management System is a backend REST API built using Spring Boot that helps manage the complete recruitment workflow such as:
+---
 
-Job Posting
-Candidate Applications
-Interview Scheduling
-Interview Feedback
-Validation & Exception Handling
+## 📌 Project Overview
 
-This project follows layered architecture (Controller → Service → Repository) and uses DTOs + Global Exception Handling for clean and professional API design.
+The **Recruitment Management System** is a backend REST API built using **Spring Boot** that helps manage the complete recruitment workflow such as:
 
-🏗️ Tech Stack
-Java 17+
-Spring Boot
-Spring Data JPA
-Hibernate
-H2 / MySQL Database
-Maven
-Lombok
-Bean Validation (Jakarta Validation)
-Swagger (API Documentation)
-📂 Project Structure
+- Job Posting  
+- Candidate Applications  
+- Interview Scheduling  
+- Interview Feedback  
+- Validation & Exception Handling  
+
+This project follows **layered architecture (Controller → Service → Repository)** and uses **DTOs + Global Exception Handling** for clean and professional API design.
+
+---
+
+## 🏗️ Tech Stack
+
+- Java 17+
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- H2 / MySQL Database
+- Maven
+- Lombok
+- Bean Validation (Jakarta Validation)
+- Swagger (API Documentation)
+
+---
+
+## 📂 Project Structure
 com.RMS.JobApplication
 │
 ├── controller
 ├── service
-│   ├── impl
+│ ├── impl
 ├── repository
 ├── model
 ├── payload (DTOs + ApiResponse)
 ├── exception
 ├── config (Swagger Config)
-🔥 Features
-👨‍💼 Job Module
-Create Job
-Get All Jobs
-Get Job by ID
-Update Job
-Delete Job
-👤 Application Module
-Apply for Job
-Track Application Status
-🎤 Interview Module
-Schedule Interview
-Get Interview Details
-Update Interview
-Delete Interview
-📝 Interview Feedback Module
-Add Feedback
-View Feedback
-Update Feedback
-Delete Feedback
-⚙️ API Response Format
-✔ Success Response
+
+
+
+---
+
+## 🔥 Features
+
+### 👨‍💼 Job Module
+- Create Job
+- Get All Jobs
+- Get Job by ID
+- Update Job
+- Delete Job
+
+### 👤 Application Module
+- Apply for Job
+- Track Application Status
+
+### 🎤 Interview Module
+- Schedule Interview
+- Get Interview Details
+- Update Interview
+- Delete Interview
+
+### 📝 Interview Feedback Module
+- Add Feedback
+- View Feedback
+- Update Feedback
+- Delete Feedback
+
+---
+
+## ⚙️ API Response Format
+
+### ✔ Success Response
+
+```json
 {
   "message": "Job created successfully",
   "status": 201,
@@ -69,6 +93,7 @@ Delete Feedback
   "status": 404,
   "data": null
 }
+
 📡 Sample API Endpoints
 🔹 Job APIs
 POST   /api/jobs
@@ -88,7 +113,6 @@ GET    /api/interview-feedbacks
 GET    /api/interview-feedbacks/{id}
 PUT    /api/interview-feedbacks/{id}
 DELETE /api/interview-feedbacks/{id}
-
 🧪 Validation Example
 @NotBlank(message = "Job title is required")
 private String title;
