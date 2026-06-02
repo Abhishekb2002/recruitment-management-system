@@ -88,28 +88,3 @@ com.RMS.JobApplication
   }
 }
 
-
-📡 Sample API Endpoints
-🔹 Job APIs
-
-POST   /api/jobs
-GET    /api/jobs
-GET    /api/jobs/{id}
-PUT    /api/jobs/{id}
-DELETE /api/jobs/{id}
-
-
-🔹 Interview APIs
-POST   /api/interviews
-GET    /api/interviews
-GET    /api/interviews/{id}
-PUT    /api/interviews/{id}
-DELETE /api/interviews/{id}
-
-
-🔹 Interview Feedback APIs
-POST   /api/interview-feedbacks
-GET    /api/interview-feedbacks
-GET    /api/interview-feedbacks/{id}
-PUT    /api/interview-feedbacks/{id}
-DELETE /api/interview-feedbacks/{id}
