@@ -17,7 +17,7 @@ public class ApplicationController {
         this.applicationService = applicationService;
     }
 
-    // Apply for Job
+    // Apply for Job commited by abhi added new learning pull request
     @PostMapping
     public Application applyJob(@RequestBody Application application) {
         return applicationService.applyJob(application);
